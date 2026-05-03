@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Asana-style dark theme
+ * - Deep neutral backgrounds
+ * - Slightly lifted surfaces for cards
+ * - Coral/pink accent (#f06a6a) — Asana's signature color
+ * - Clean, modern spacing and typography
+ */
+@layer base {
+  :root {
+    --background: 220 6% 10%;            /* #18191b — main bg */
+    --foreground: 220 14% 92%;           /* near white */
+
+    --card: 220 6% 13%;                  /* #202225 — card surfaces */
+    --card-foreground: 220 14% 92%;
+
+    --popover: 220 6% 14%;              /* #232529 */
+    --popover-foreground: 220 14% 94%;
+
+    --primary: 4 80% 63%;               /* coral #e8655a — Asana primary */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 6% 16%;            /* #272a2e */
+    --secondary-foreground: 220 12% 90%;
+
+    --muted: 220 6% 16%;
+    --muted-foreground: 220 6% 55%;     /* #878a8e */
+
+    --accent: 220 6% 18%;               /* hover bg */
+    --accent-foreground: 220 14% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 6% 20%;               /* #303336 */
+    --input: 220 6% 16%;
+    --ring: 4 80% 63%;                  /* coral focus ring */
+
+    --radius: 0.5rem;
+
+    /* Sidebar tokens — darker than main bg, like Asana */
+    --sidebar: 220 8% 8%;              /* #131416 */
+    --sidebar-foreground: 220 12% 85%;
+    --sidebar-muted: 220 6% 45%;
+    --sidebar-hover: 220 8% 14%;
+    --sidebar-active: 220 8% 18%;
+    --sidebar-border: 220 8% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ----- Sidebar utilities ----- */
+@layer components {
+  .sidebar-bg {
+    background-color: hsl(var(--sidebar));
+    color: hsl(var(--sidebar-foreground));
+  }
+  .sidebar-item {
+    @apply flex items-center gap-2.5 rounded-md px-3 py-1.5 text-sm transition-colors;
+    color: hsl(var(--sidebar-foreground) / 0.78);
+  }
+  .sidebar-item:hover {
+    background-color: hsl(var(--sidebar-hover));
+    color: hsl(var(--sidebar-foreground));
+  }
+  .sidebar-item-active {
+    background-color: hsl(var(--sidebar-active));
+    color: hsl(var(--sidebar-foreground));
+  }
+}
+
+/* ----- Custom scrollbars (subtle, Asana-like) ----- */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground));
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Dark sidebar scrollbar override */
+  .sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--sidebar-border));
+  }
+  .sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--sidebar-muted));
+  }
+}
+
+/* ----- Side panel slide-in ----- */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
